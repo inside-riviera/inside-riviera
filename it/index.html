@@ -346,10 +346,10 @@
     let selectedDay = new Date().getDate();
 
     const monthNames = [
-      "JANUARY", "FEBRUARY", "MARCH",
-      "APRIL", "MAY", "JUNE",
-      "JULY", "AUGUST", "SEPTEMBER",
-      "OCTOBER", "NOVEMBER", "DECEMBER"
+      "GENNAIO", "FEBBRAIO", "MARZO",
+      "APRILE", "MAGGIO", "GIUGNO",
+      "LUGLIO", "AGOSTO", "SETTEMBRE",
+      "OTTOBRE", "NOVEMBRE", "DICEMBRE"
     ];
 
     const categoryOrder = [
@@ -1298,7 +1298,16 @@
           "category-nav-btn " +
           getNavButtonClass(category);
 
-        button.textContent = category;
+        const categoryLabels = {
+          "Market": "Mercati",
+          "Public Event": "Eventi pubblici",
+          "Concerts and Theatre": "Concerti e teatro",
+          "Exhibition": "Mostre",
+          "Live Music": "Musica dal vivo",
+          "Sport": "Sport",
+          "Private Tour": "Visite guidate private"
+        };
+        button.textContent = categoryLabels[category] || category;
 
         button.onclick = function () {
           const section = document.getElementById(
