@@ -1059,6 +1059,17 @@
 
     /* RENDER EVENTS */
 
+    // Monaco and Monte Carlo are two names for the same calendar location.
+    function normaliseCityName(value) {
+      const city = String(value || "").trim().toLowerCase();
+      if (city === "monaco" || city === "monte carlo" || city === "monte-carlo") return "monaco";
+      return city;
+    }
+
+    function citiesMatch(eventCity, selectedCity) {
+      return normaliseCityName(eventCity) === normaliseCityName(selectedCity);
+    }
+
     function renderEvents() {
       const container = document.getElementById(
         "events-container"
@@ -1091,8 +1102,7 @@
       const filteredEvents = allEvents.filter(event => {
         const matchesCity =
           cityFilter === "ALL" ||
-          String(event.city || "").toLowerCase() ===
-          cityFilter.toLowerCase();
+          citiesMatch(event.city, cityFilter);
 
         const matchesSearch =
           !searchQuery ||
@@ -1360,7 +1370,7 @@
           if (found.length >= 8) break;
           if (event.priority !== "1" || !event.categories.length) continue;
           if (!isEventActiveOnDate(event, date)) continue;
-          if (city !== "ALL" && String(event.city || "").toLowerCase() !== city.toLowerCase()) continue;
+          if (city !== "ALL" && !citiesMatch(event.city, city)) continue;
           if (category !== "ALL" && !event.categories.some(c => categoryKey(c) === categoryKey(category))) continue;
           if (query && ![event.title,event.city,event.description,event.location].some(v => String(v || "").toLowerCase().includes(query))) continue;
           const key = [event.title,event.city,event.year,event.month,event.date].join("|");
