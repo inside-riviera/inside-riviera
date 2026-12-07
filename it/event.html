@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Dettagli evento | Inside Riviera</title>
+<meta name="description" content="Dettagli degli eventi in Riviera e informazioni ufficiali degli organizzatori.">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/inside-riviera-design.css">
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="ea71097e-77cf-48d5-b2ec-c10ddde7a251" data-blockingmode="auto" type="text/javascript"></script>
+<script src="/it/event-translations.js"></script>
+<style>
+:root{font-family:Arial,sans-serif;color:#142037;background:#f8fafc}*{box-sizing:border-box}
+body{margin:0}header{background:#142037;color:white;padding:20px max(20px,calc((100vw - 1000px)/2))}
+header a{color:white;text-decoration:none;font-weight:bold}main{max-width:850px;margin:35px auto;padding:0 20px}
+.back{color:#c60069;text-decoration:none}.panel{background:white;border-radius:18px;padding:28px;box-shadow:0 8px 32px #14203712;margin-top:20px}
+h1{font-size:clamp(28px,5vw,46px);margin:12px 0}p{line-height:1.65}.meta{color:#52617a}
+.button{display:inline-block;background:#ff007a;color:white;text-decoration:none;padding:14px 20px;border-radius:9px;font-weight:bold;margin-top:16px}
+.hero{width:100%;max-height:380px;object-fit:cover;border-radius:12px}.note{font-size:13px;color:#61708a}
+footer{text-align:center;padding:30px}footer a{color:#52617a;margin:0 8px}
+</style>
+</head>
+<body>
+<header><a href="/it/">INSIDE RIVIERA</a></header>
+<main>
+<a class="back" href="/it/">← Torna al calendario eventi</a>
+<article class="panel" id="content"><p>Caricamento dei dettagli dell'evento…</p></article>
+</main>
+<footer><a href="/it/about.html">Chi siamo</a><a href="/it/contact.html">Contatti</a><a href="/it/privacy-policy.html">Privacy e cookie</a></footer>
+<script>
+const el=document.getElementById('content');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(r,names)=>{for(const n of names){const k=n.replace(/[\s_-]/g,'').toLowerCase();if(r[k]!==undefined&&r[k]!==null&&String(r[k]).trim())return r[k]}return ''};
+const dateString=(y,m,d)=>{const a=[Number(y),Number(m),Number(d)];if(a.every(Number.isFinite)&&a[0]>2000&&a[1]>=1&&a[1]<=12&&a[2]>=1&&a[2]<=31)return new Date(a[0],a[1]-1,a[2]).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return ''};
+const translations=window.INSIDE_RIVIERA_IT_TRANSLATIONS;
+const categoryIt=v=>translations?.category(v)||v;
+const timeIt=v=>translations?.time(v)||v;
+(async()=>{
+ try{
+  const id=Number(new URLSearchParams(location.search).get('id'));
+  if(!Number.isSafeInteger(id)||id<0)throw Error('Evento non valido');
+  let r={};
+  try{
+   const response=await fetch('https://sheetdb.io/api/v1/nxxtx0pb2uuw7?sheet=events');
+   if(!response.ok)throw Error('Elenco eventi non disponibile');
+   const data=await response.json();
+   if(!Array.isArray(data)||!data[id])throw Error('Evento non trovato');
+   r=data[id];
+  }catch(fetchError){
+   const saved=JSON.parse(localStorage.getItem('insideRivieraEventsCacheV1')||'[]');
+   const event=Array.isArray(saved)?saved.find(x=>Number(x.eventId)===id):null;
+   if(!event)throw fetchError;
+   r={title:event.title,city:event.city,venue:event.location,time:event.time,description:event.description,url:event.link,startyear:event.year,startmonth:Number(event.month)+1,startdate:event.date,endyear:event.endYear,endmonth:Number(event.endMonth)+1,enddate:event.endDate,img:event.img,category:(event.categories||[]).join(', ')};
+  }
+  const title=get(r,['title','titolo','name','event'])||'Evento in Riviera';
+  const city=get(r,['city','citta','town']);
+  const venue=get(r,['venue','location','luogo','address','place']);
+  const time=get(r,['time','orario','hours','ora']);
+  const description=get(r,['description','desc','descrizione','details','info']);
+  const url=get(r,['link','url','website','sito','ticketlink']);
+  const start=dateString(get(r,['startyear','year','anno','yr']),get(r,['startmonth','month','mese','mo']),get(r,['startdate','day','giorno','data']));
+  const end=dateString(get(r,['endyear','endanno']),get(r,['endmonth','endmese']),get(r,['enddate','endgiorno']));
+  const img=get(r,['img','image','photo','picture','foto','imgurl','imageurl']);
+  const category=get(r,['category','categories','categoria','categorie','tags','tag']);
+  const translated=translations?.get({title,city})||null;
+  const shownTitle=translated?.title||title;
+  const shownDescription=translated?.description||description;
+  const safeUrl=u=>{try{const a=new URL(String(u),location.href);return ['https:','http:'].includes(a.protocol)?a.href:''}catch{return ''}};
+  const photo=safeUrl(img),official=safeUrl(url);
+  document.title=shownTitle+' | Inside Riviera';
+  el.innerHTML=`${photo?`<img class="hero" src="${esc(photo)}" alt="${esc(shownTitle)}" onerror="this.style.display='none'">`:''}
+   <h1>${esc(shownTitle)}</h1>
+   <p class="meta">${start?'📅 '+esc(start):''}${end&&end!==start?' – '+esc(end):''}</p>
+   <p class="meta">${city?'📍 '+esc(city):''}${venue?' · '+esc(venue):''}</p>
+   ${time?`<p class="meta">🕒 ${esc(timeIt(time))}</p>`:''}
+   ${category?`<p class="meta">Tipo di evento: ${esc(String(category).split(',').map(x=>categoryIt(x.trim())).join(', '))}</p>`:''}
+   <p>${esc(shownDescription||'Per il programma aggiornato, gli orari e le informazioni sull’accesso, consulta la pagina ufficiale dell’organizzatore prima di partire.')}</p>
+   ${official?`<p><a class="button" href="${esc(official)}" target="_blank" rel="noopener noreferrer">Consulta le informazioni dell’organizzatore ↗</a></p>`:''}
+   <p class="note">Le informazioni sugli eventi possono cambiare. Prima di partire, verifica date, orari, prezzi e disponibilità con l’organizzatore. Inside Riviera è una guida indipendente agli eventi del territorio.</p>`;
+ }catch(error){
+  el.innerHTML='<h1>Dettagli non disponibili</h1><p>Non è stato possibile caricare questo evento. Torna al calendario e riprova più tardi.</p><p><a href="/it/">Torna al calendario eventi</a></p>';
+ }
+})();
+</script>
+</body></html>
