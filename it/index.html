@@ -140,7 +140,7 @@
         <div class="calendar-card">
           <div class="cal-header">
             <button class="nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">&lt;</button>
-            <h3 id="calendar-month-title">Loading...</h3>
+            <h3 id="calendar-month-title">Caricamento…</h3>
             <button class="nav-btn" onclick="changeMonth(1)" aria-label="Next month">&gt;</button>
           </div>
           <div class="weekdays"><div>LUN</div><div>MAR</div><div>MER</div><div>GIO</div><div>VEN</div><div>SAB</div><div>DOM</div></div>
@@ -153,7 +153,7 @@
           <input type="search" class="search-input" id="search-input" placeholder="Cerca concerti, mercati, luoghi…" oninput="updateAllListings()">
           <button class="mobile-filter-toggle" type="button" aria-controls="calendar-extra-filters" aria-expanded="false" onclick="const filters=document.getElementById('calendar-extra-filters'); const expanded=this.getAttribute('aria-expanded')==='true'; this.setAttribute('aria-expanded',String(!expanded)); filters.classList.toggle('filters-open',!expanded); this.querySelector('.filter-toggle-symbol').textContent=expanded?'+':'−';">⚙ Filtri <span class="filter-toggle-symbol" aria-hidden="true">+</span></button>
           <div class="calendar-extra-filters" id="calendar-extra-filters">      <div class="discovery-field">
-        <label for="city-filter">📍 Location</label>
+        <label for="city-filter">📍 Località</label>
         <select class="city-select" id="city-filter" onchange="updateAllListings()">
           <option value="ALL">Tutte le località della Riviera</option>
           <option value="Sanremo">Sanremo</option>
@@ -166,7 +166,7 @@
           <option value="Monte Carlo">Monte Carlo</option>
         </select>
       </div>      <div class="discovery-field">
-        <label for="category-filter">◈ Category</label>
+        <label for="category-filter">◈ Categoria</label>
         <select id="category-filter" onchange="updateAllListings()">
           <option value="ALL">Tutte le categorie</option>
           <option value="Market">Mercati</option>
@@ -286,7 +286,7 @@
         </article>
         <article class="things-to-do-card">
           <span class="things-to-do-region">ITALIA · CONDIZIONI DELLA SPIAGGIA</span>
-          <h3>Calandre Beach Watch</h3>
+          <h3>Spiaggia delle Calandre: condizioni e previsioni</h3>
           <p>Consulta le previsioni marine e verifica se le condizioni potrebbero lasciare scoperta la spiaggia di Le Calandre a Ventimiglia.</p>
           <a href="/it/calandre-beach-watch.html">Controlla le condizioni della spiaggia oggi →</a>
         </article>
@@ -459,10 +459,8 @@
 
     function categoryKey(value) {
       const key = String(value || "").trim().toLowerCase();
-      // Keep the spreadsheet labels unchanged while grouping concerts and theatre together.
-      if (["concert", "concerts", "theatre", "theater", "concerts and theatre", "concert and theatre"].includes(key)) {
-        return "concerts and theatre";
-      }
+      if (["food_market", "food market", "antiques", "antiques market", "market"].includes(key)) return "market";
+      if (["concert", "concerts", "theatre", "theater", "concerts and theatre", "concert and theatre"].includes(key)) return "concerts and theatre";
       return key;
     }
 
@@ -527,7 +525,7 @@
       return description;
     }
 
-    function getCategoryClass(category) {
+    function getCategoriaClass(category) {
       return categoryStyles[categoryKey(category)] ||
         "tag-default";
     }
@@ -1213,7 +1211,7 @@
             card.className = "event-card";
 
             const tags = event.categories.map(value => `
-              <span class="tag-badge ${getCategoryClass(value)}">
+              <span class="tag-badge ${getCategoriaClass(value)}">
                 ${escapeHtml(categoryLabelIt(value))}
               </span>
             `).join("");
@@ -1291,7 +1289,7 @@
 
     /* CATEGORY NAVIGATION */
 
-    function buildCategoryNav() {
+    function buildCategoriaNav() {
       const nav = document.getElementById(
         "category-nav-inner"
       );
@@ -1579,7 +1577,7 @@
       renderSavedEvents();
 
       // Show category buttons immediately.
-      buildCategoryNav();
+      buildCategoriaNav();
 
       // Load event data separately.
       loadEvents();
