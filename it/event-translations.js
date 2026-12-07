@@ -149,11 +149,11 @@
   ];
   const map = Object.create(null);
   for (const [title, city, description, translatedTitle] of entries) {
-    map[(title+"|"+city).toLowerCase()] = {title: translatedTitle || title, description};
+    map[(String(title).trim()+"|"+String(city).trim()).toLowerCase()] = {title: translatedTitle || title, description};
   }
   window.INSIDE_RIVIERA_IT_TRANSLATIONS = {
     get(event) {
-      const item = map[(String(event.title||"")+"|"+String(event.city||"")).toLowerCase()];
+      const item = map[(String(event.title||"").trim()+"|"+String(event.city||"").trim()).toLowerCase()];
       return item || null;
     },
     category(value) {
