@@ -334,7 +334,8 @@
 
   </main>
 
-  <script>
+  <script src="/it/event-translations.js"></script>
+<script>
     "use strict";
 
     /* GLOBAL STATE */
@@ -447,6 +448,14 @@
 
       return Number.isFinite(result) ? result : NaN;
     }
+
+    function italianEventTranslation(event) {
+      try { return window.INSIDE_RIVIERA_IT_TRANSLATIONS?.get(event) || null; } catch (_) { return null; }
+    }
+    function eventTitleIt(event) { const t=italianEventTranslation(event); return t?.title || event.title || ""; }
+    function eventDescriptionIt(event) { const t=italianEventTranslation(event); return t?.description || event.description || ""; }
+    function categoryLabelIt(value) { try { return window.INSIDE_RIVIERA_IT_TRANSLATIONS?.category(value) || value; } catch (_) { return value; } }
+    function eventTimeIt(value) { try { return window.INSIDE_RIVIERA_IT_TRANSLATIONS?.time(value) || value; } catch (_) { return value; } }
 
     function categoryKey(value) {
       const key = String(value || "").trim().toLowerCase();
@@ -991,8 +1000,8 @@
           notice.className = 'no-events';
           notice.setAttribute('role', 'status');
           const savedAt = localStorage.getItem('insideRivieraEventsCacheTimeV1');
-          const savedDate = savedAt ? new Date(savedAt).toLocaleString('it-IT') : 'an earlier visit';
-          notice.innerHTML = '<h3>Visualizzazione dell’ultimo elenco di eventi salvato</h3><p>Gli aggiornamenti degli eventi non sono temporaneamente disponibili. These events were last loaded on ' + escapeHtml(savedDate) + '. Verifica i dettagli con gli organizzatori prima di partire.</p>';
+          const savedDate = savedAt ? new Date(savedAt).toLocaleString('it-IT') : 'una visita precedente';
+          notice.innerHTML = '<h3>Visualizzazione dell’ultimo elenco di eventi salvato</h3><p>Gli aggiornamenti degli eventi non sono temporaneamente disponibili. Ultimo aggiornamento dell’elenco: ' + escapeHtml(savedDate) + '. Verifica i dettagli con gli organizzatori prima di partire.</p>';
           container.insertBefore(notice, container.firstChild);
           const featured = document.getElementById('featured-track');
           if (featured) featured.insertAdjacentHTML('afterbegin', '<p class="featured-status">Sono mostrati gli eventi in evidenza caricati in precedenza.</p>');
@@ -1014,15 +1023,13 @@
 
         const featured = document.getElementById("featured-track");
         const heroHighlights = document.getElementById('hero-now-events');
-        if (heroHighlights) heroHighlights.textContent = 'Highlights are temporarily unavailable. Sfoglia il calendario below.';
+        if (heroHighlights) heroHighlights.textContent = 'Gli eventi in evidenza non sono temporaneamente disponibili. Sfoglia il calendario qui sotto.';
         if (featured) featured.innerHTML = '<p class="featured-status">I prossimi eventi non sono temporaneamente disponibili. Riprova più tardi.</p>';
         container.innerHTML = `
           <div class="no-events">
             <h3>Gli aggiornamenti degli eventi non sono temporaneamente disponibili</h3>
             <p>
-              The calendar is still available to browse, but no event listings
-              could be loaded. Please try refreshing later or check with the organiser
-              before making plans.
+              Il calendario resta consultabile, ma non è stato possibile caricare gli eventi. Riprova più tardi o verifica le informazioni con l’organizzatore prima di partire.
             </p>
           </div>
         `;
@@ -1112,6 +1119,8 @@
           [
             event.title,
             event.description,
+            eventTitleIt(event),
+            eventDescriptionIt(event),
             event.city,
             event.location
           ].some(value =>
@@ -1135,7 +1144,7 @@
         empty.innerHTML = `
           <h3>Nessun evento trovato per questa data.</h3>
           <p>
-            Try another date, search term or city.
+            Prova un’altra data, una parola chiave o un’altra località.
           </p>
         `;
 
@@ -1175,7 +1184,7 @@
                 style="background:${dotColour}">
               </div>
               <h2 class="category-title">
-                ${escapeHtml(category)}
+                ${escapeHtml(categoryLabelIt(category))}
               </h2>
             </div>
 
@@ -1205,7 +1214,7 @@
 
             const tags = event.categories.map(value => `
               <span class="tag-badge ${getCategoryClass(value)}">
-                ${escapeHtml(value)}
+                ${escapeHtml(categoryLabelIt(value))}
               </span>
             `).join("");
 
@@ -1214,15 +1223,15 @@
               : "";
 
             const timeHtml = event.time
-              ? `<div class="meta-row">🕒 ${escapeHtml(event.time)}</div>`
+              ? `<div class="meta-row">🕒 ${escapeHtml(eventTimeIt(event.time))}</div>`
               : "";
 
             const linkHtml = event.link
               ? `
                 <a
                   class="btn-link"
-                  href="/event.html?id=${encodeURIComponent(event.eventId)}">
-                  View event details →
+                  href="/it/event.html?id=${encodeURIComponent(event.eventId)}">
+                  Visualizza i dettagli dell’evento →
                 </a>
               `
               : "";
@@ -1236,7 +1245,7 @@
                 ${saveHeartHtml(event)}
                 <img
                   src="${escapeHtml(eventImageSource(event.img))}"
-                  alt="${escapeHtml(event.title)}"
+                  alt="${escapeHtml(eventTitleIt(event))}"
                   loading="lazy"
                   decoding="async"
                   ${imageCredentialAttribute(event.img)}
@@ -1244,7 +1253,7 @@
               </div>
 
               <div class="card-body">
-                <h3>${escapeHtml(event.title)}</h3>
+                <h3>${escapeHtml(eventTitleIt(event))}</h3>
 
                 <div class="meta-info">
                   <div class="meta-row">
@@ -1256,7 +1265,7 @@
                 </div>
 
                 <div class="description">
-                  ${escapeHtml(event.description)}
+                  ${escapeHtml(eventDescriptionIt(event))}
                 </div>
 
                 ${linkHtml}
@@ -1400,7 +1409,7 @@
         const dayText = date.toLocaleDateString("it-IT",{weekday:"short"});
         const dateCode = [date.getFullYear(),date.getMonth(),date.getDate()].join("-");
         return `<article class="featured-card">
-          <button type="button" class="featured-open" data-date="${dateCode}" aria-label="Visualizza ${escapeHtml(event.title)} il ${escapeHtml(dateText)}">
+          <button type="button" class="featured-open" data-date="${dateCode}" aria-label="Visualizza ${escapeHtml(eventTitleIt(event))} il ${escapeHtml(dateText)}">
             <span class="featured-image"><img src="${escapeHtml(eventImageSource(event.img))}" alt="" loading="lazy" decoding="async" ${imageCredentialAttribute(event.img)} onerror="this.onerror=null;this.src='${fallbackImage}'"><span class="featured-date">${escapeHtml(dayText)}<strong>${escapeHtml(dateText)}</strong></span></span>
             <span class="featured-info"><strong>${escapeHtml(event.title || 'Evento in Riviera')}</strong><span>📍 ${escapeHtml(event.city || 'Riviera')} ${event.time ? ' · '+escapeHtml(event.time) : ''}</span></span>
           </button>
@@ -1424,14 +1433,14 @@
       const month = now.getMonth();
       const season = [10,11,0,1].includes(month) ? 'winter' : [2,3,4].includes(month) ? 'spring' : [5,6,7].includes(month) ? 'summer' : 'autumn';
       const seasonCopy = {
-        spring: {headline:'The Riviera <span>in bloom.</span>', kicker:'FRESH PLACES · EVENTS · EXPERIENCES', description:'Fresh discoveries, local markets and memorable days across the French and Italian Riviera.'},
-        summer: {headline:'Your Riviera <span>summer starts here.</span>', kicker:'SUMMER DAYS · LONG NIGHTS · LOCAL EVENTS', description:'From seaside evenings to festivals and open-air events, discover what’s happening across the Riviera.'},
-        autumn: {headline:'Autumn on <span>the Riviera.</span>', kicker:'NEW SEASON · NEW EXPERIENCES', description:'Markets, culture, live music and local discoveries across the French and Italian Riviera.'},
-        winter: {headline:'Christmas in <span>Riviera</span>', kicker:'CHRISTMAS MARKETS · LIGHTS · FESTIVE EVENTS', description:'Discover Christmas markets, illuminated towns and festive events from Sanremo to Monte Carlo.'}
+        spring: {headline:'La Riviera <span>in fiore.</span>', kicker:'NUOVI LUOGHI · EVENTI · ESPERIENZE', description:'Scoperte, mercati locali e giornate da ricordare tra Riviera italiana e Costa Azzurra.'},
+        summer: {headline:'La tua estate <span>in Riviera.</span>', kicker:'GIORNATE DI SOLE · SERATE LUNGHE · EVENTI LOCALI', description:'Dalle serate sul mare ai festival e agli eventi all’aperto: scopri cosa succede in Riviera.'},
+        autumn: {headline:'Autunno <span>in Riviera.</span>', kicker:'NUOVA STAGIONE · NUOVE ESPERIENZE', description:'Mercati, cultura, musica dal vivo e luoghi da scoprire tra Italia e Francia.'},
+        winter: {headline:'Natale <span>in Riviera</span>', kicker:'MERCATINI · LUMINARIE · EVENTI NATALIZI', description:'Scopri mercatini di Natale, città illuminate ed eventi festivi da Sanremo a Monte Carlo.'}
       };
-      const copy = {headline:'Christmas in <span>Riviera</span>', kicker:'CHRISTMAS MARKETS · LIGHTS · FESTIVE EVENTS', description:'Discover Christmas markets, illuminated towns and festive events from Sanremo to Monte Carlo.'};
+      const copy = seasonCopy[season];
       document.querySelector('.hero').dataset.season = season;
-      document.getElementById('season-edition').textContent = 'THE ' + now.toLocaleDateString('it-IT',{month:'long'}).toUpperCase() + ' EDIT';
+      document.getElementById('season-edition').textContent = 'EDIZIONE DI ' + now.toLocaleDateString('it-IT',{month:'long'}).toUpperCase();
       document.getElementById('edition-date').textContent = now.getFullYear();
       document.getElementById('season-kicker').textContent = copy.kicker;
       document.getElementById('season-headline').innerHTML = copy.headline;
@@ -1460,9 +1469,9 @@
       el.innerHTML=Array.from({length:visible},(_,offset)=>{
         const index=(heroCarouselIndex+offset)%heroCarouselItems.length;
         const {event,date}=heroCarouselItems[index];
-        return `<div class="hero-event-wrap"><button type="button" class="hero-now-item" data-index="${index}" aria-label="Scopri ${escapeHtml(event.title)} il ${escapeHtml(date.toLocaleDateString('it-IT'))}">
+        return `<div class="hero-event-wrap"><button type="button" class="hero-now-item" data-index="${index}" aria-label="Scopri ${escapeHtml(eventTitleIt(event))} il ${escapeHtml(date.toLocaleDateString('it-IT'))}">
           <span class="hero-event-photo"><img src="${escapeHtml(eventImageSource(event.img))}" alt="" loading="lazy" decoding="async" ${imageCredentialAttribute(event.img)} onerror="this.onerror=null;this.src='${fallbackImage}'"><span class="hero-event-date">${escapeHtml(date.toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span></span>
-          <span class="hero-event-info"><strong>${escapeHtml(event.title||'Evento in Riviera')}</strong><small>📍 ${escapeHtml(event.city||'Riviera')} · ${escapeHtml(event.categories[0]||'Event')}</small></span>
+          <span class="hero-event-info"><strong>${escapeHtml(eventTitleIt(event)||'Evento in Riviera')}</strong><small>📍 ${escapeHtml(event.city||'Riviera')} · ${escapeHtml(categoryLabelIt(event.categories[0]||'Evento'))}</small></span>
         </button>${saveHeartHtml(event)}</div>`;
       }).join('');
       el.querySelectorAll('.hero-now-item').forEach(button=>button.addEventListener('click',()=>openHeroEvent(Number(button.dataset.index))));
@@ -1519,7 +1528,7 @@
     function saveHeartHtml(event) {
       const key=savedEventKey(event);
       const saved=Boolean(getSavedEvents()[key]);
-      return `<button type="button" class="save-heart" data-save-key="${escapeHtml(key)}" aria-label="${saved?'Rimuovi evento salvato':'Salva evento'}: ${escapeHtml(event.title)}" aria-pressed="${saved}" title="${saved?'Rimuovi dagli eventi salvati':'Salva questo evento'}">${heartSvg}</button>`;
+      return `<button type="button" class="save-heart" data-save-key="${escapeHtml(key)}" aria-label="${saved?'Rimuovi evento salvato':'Salva evento'}: ${escapeHtml(eventTitleIt(event))}" aria-pressed="${saved}" title="${saved?'Rimuovi dagli eventi salvati':'Salva questo evento'}">${heartSvg}</button>`;
     }
     function renderSavedEvents() {
       const list=document.getElementById('saved-list');
@@ -1533,8 +1542,8 @@
         const date=Number.isFinite(event.year)&&Number.isFinite(event.month)&&Number.isFinite(event.date)
           ? new Date(event.year,event.month,event.date).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}) : '';
         const matching=allEvents.find(e=>savedEventKey(e)===key);
-        const link=matching&&matching.link?`<a href="/event.html?id=${encodeURIComponent(matching.eventId)}">Dettagli evento →</a>`:'';
-        return `<article class="saved-item"><img src="${escapeHtml(eventImageSource(event.img))}" alt="" loading="lazy" decoding="async" ${imageCredentialAttribute(event.img)} onerror="this.onerror=null;this.src='${fallbackImage}'"><div class="saved-item-body"><strong>${escapeHtml(event.title)}</strong><small>📍 ${escapeHtml(event.city||'Riviera')} · ${escapeHtml(date)}</small><div class="saved-item-actions">${link}${saveHeartHtml(event)}</div></div></article>`;
+        const link=matching&&matching.link?`<a href="/it/event.html?id=${encodeURIComponent(matching.eventId)}">Dettagli evento →</a>`:'';
+        return `<article class="saved-item"><img src="${escapeHtml(eventImageSource(event.img))}" alt="" loading="lazy" decoding="async" ${imageCredentialAttribute(event.img)} onerror="this.onerror=null;this.src='${fallbackImage}'"><div class="saved-item-body"><strong>${escapeHtml(eventTitleIt(event))}</strong><small>📍 ${escapeHtml(event.city||'Riviera')} · ${escapeHtml(date)}</small><div class="saved-item-actions">${link}${saveHeartHtml(event)}</div></div></article>`;
       }).join('');
     }
     document.addEventListener('click',function(event){
@@ -1550,7 +1559,7 @@
         stored[key]={title:item.title,city:item.city,year:item.year,month:item.month,date:item.date,img:item.img};
       }
       try {localStorage.setItem(SAVED_KEY,JSON.stringify(stored));}
-      catch (_) {alert('This browser cannot store saved events right now.');return;}
+      catch (_) {alert('Questo browser non può salvare gli eventi in questo momento.');return;}
       document.querySelectorAll('.save-heart').forEach(el=>{
         const on=Boolean(stored[el.dataset.saveKey]);
         el.setAttribute('aria-pressed',String(on));
@@ -1598,20 +1607,20 @@
     </h3>
 
     <p style="margin:12px 0;">
-      Events • Places • Lifestyle
+      Eventi • Luoghi • Stile di vita
     </p>
 
     <nav style="margin:20px 0;">
       <a
         href="/it/about.html"
         style="color:white;margin:10px;">
-        About Us
+        Chi siamo
       </a>
 
       <a
         href="/it/contact.html"
         style="color:white;margin:10px;">
-        Contact
+        Contatti
       </a>
 
       <a
