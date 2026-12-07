@@ -1411,7 +1411,7 @@
         return `<article class="featured-card">
           <button type="button" class="featured-open" data-date="${dateCode}" aria-label="Visualizza ${escapeHtml(eventTitleIt(event))} il ${escapeHtml(dateText)}">
             <span class="featured-image"><img src="${escapeHtml(eventImageSource(event.img))}" alt="" loading="lazy" decoding="async" ${imageCredentialAttribute(event.img)} onerror="this.onerror=null;this.src='${fallbackImage}'"><span class="featured-date">${escapeHtml(dayText)}<strong>${escapeHtml(dateText)}</strong></span></span>
-            <span class="featured-info"><strong>${escapeHtml(event.title || 'Evento in Riviera')}</strong><span>📍 ${escapeHtml(event.city || 'Riviera')} ${event.time ? ' · '+escapeHtml(event.time) : ''}</span></span>
+            <span class="featured-info"><strong>${escapeHtml(eventTitleIt(event) || 'Evento in Riviera')}</strong><span>📍 ${escapeHtml(event.city || 'Riviera')} ${event.time ? ' · '+escapeHtml(event.time) : ''}</span></span>
           </button>
         </article>`;
       }).join("");
@@ -1626,12 +1626,12 @@
       <a
         href="/it/privacy-policy.html"
         style="color:white;margin:10px;">
-        Privacy Policy
+        Privacy e cookie
       </a>
     </nav>
 
     <p style="font-size:12px;opacity:.7;">
-      © Inside Riviera. All rights reserved.
+      © Inside Riviera. Tutti i diritti riservati.
     </p>
   <div class="past-guides-footer"><span>Eventi passati e guide:</span> <a href="/it/november-2026-riviera-with-images.html">Novembre 2026 sulla Riviera francese e italiana</a> · <a href="/it/halloween-2026-riviera.html">Halloween 2026 in Riviera</a></div>
   </footer>
