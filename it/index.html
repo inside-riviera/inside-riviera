@@ -60,8 +60,8 @@
       "@type": "WebPage",
       "@id": "https://www.insideriviera.net/#webpage",
       "url": "https://www.insideriviera.net/",
-      "name": "Inside Riviera | Events, Markets & Things to Do",
-      "description": "Discover events, markets, concerts and things to do in Sanremo, Bordighera, Ventimiglia, Menton and the Italian and French Riviera.",
+      "name": "Inside Riviera | Eventi, mercati e cose da fare",
+      "description": "Scopri eventi, mercati, concerti e attività a Sanremo, Bordighera, Ventimiglia, Mentone e lungo la Riviera italiana e francese.",
       "isPartOf": {
         "@id": "https://www.insideriviera.net/#website"
       },
@@ -104,7 +104,7 @@
           <div class="destination-links" id="destination-links">
             <a href="/it/sanremo.html">Sanremo</a>
             <a href="/it/ventimiglia.html">Ventimiglia</a>
-            <a href="/it/menton.html">Menton</a>
+            <a href="/it/menton.html">Mentone</a>
             <a href="/it/montecarlo.html">Monte Carlo</a>
           </div>
         </div>
@@ -117,7 +117,7 @@
       <h1 id="season-headline">La tua Riviera, <span>tutti gli eventi.</span></h1>
       <p id="season-description">Scopri concerti, mercati, festival ed esperienze locali da Sanremo e Bordighera fino a Mentone e Monte-Carlo.</p>
       <div class="hero-actions"><a class="hero-cta" href="/it/christmas-2026-riviera.html">Leggi la guida al Natale <span aria-hidden="true">↗</span></a><a class="hero-calendar-link" href="#calendar">Sfoglia il calendario →</a></div>
-      <div class="hero-now" id="upcoming" aria-label="Eventi in arrivo"><div class="hero-now-top"><div class="hero-now-label"><span class="now-pulse"></span> PROSSIMI EVENTI <span id="hero-now-month"></span></div><div class="hero-carousel-controls"><button type="button" id="hero-carousel-prev" aria-label="Previous events" onclick="moveHeroCarousel(-1)">‹</button><span id="hero-carousel-status" aria-live="polite"></span><button type="button" id="hero-carousel-next" aria-label="Next events" onclick="moveHeroCarousel(1)">›</button></div></div><div class="hero-now-events" id="hero-now-events"><span class="hero-now-loading">Caricamento degli eventi in evidenza…</span></div></div>
+      <div class="hero-now" id="upcoming" aria-label="Eventi in arrivo"><div class="hero-now-top"><div class="hero-now-label"><span class="now-pulse"></span> PROSSIMI EVENTI <span id="hero-now-month"></span></div><div class="hero-carousel-controls"><button type="button" id="hero-carousel-prev" aria-label="Eventi precedenti" onclick="moveHeroCarousel(-1)">‹</button><span id="hero-carousel-status" aria-live="polite"></span><button type="button" id="hero-carousel-next" aria-label="Eventi successivi" onclick="moveHeroCarousel(1)">›</button></div></div><div class="hero-now-events" id="hero-now-events"><span class="hero-now-loading">Caricamento degli eventi in evidenza…</span></div></div>
     </div>
     <a class="hero-photo-credit" href="https://commons.wikimedia.org/wiki/File:Sapin_Monaco_2020.jpg" target="_blank" rel="noopener">Foto: Pierrette13 / Wikimedia Commons · CC BY-SA 4.0</a>
   </header>
@@ -162,7 +162,7 @@
           <option value="Vallecrosia">Vallecrosia</option>
           <option value="Ospedaletti">Ospedaletti</option>
           <option value="Vallebona">Vallebona</option>
-          <option value="Menton">Menton</option>
+          <option value="Menton">Mentone</option>
           <option value="Monte Carlo">Monte Carlo</option>
         </select>
       </div>      <div class="discovery-field">
@@ -456,6 +456,10 @@
     function eventDescriptionIt(event) { const t=italianEventTranslation(event); return t?.description || event.description || ""; }
     function categoryLabelIt(value) { try { return window.INSIDE_RIVIERA_IT_TRANSLATIONS?.category(value) || value; } catch (_) { return value; } }
     function eventTimeIt(value) { try { return window.INSIDE_RIVIERA_IT_TRANSLATIONS?.time(value) || value; } catch (_) { return value; } }
+    function eventCityIt(event) {
+      const city=String(event.city||"");
+      return ({ "Menton":"Mentone", "Nice":"Nizza" })[city] || city;
+    }
 
     function categoryKey(value) {
       const key = String(value || "").trim().toLowerCase();
@@ -1256,7 +1260,7 @@
                 <div class="meta-info">
                   <div class="meta-row">
                     📍
-                    <strong>${escapeHtml(event.city)}</strong>
+                    <strong>${escapeHtml(eventCityIt(event))}</strong>
                     ${locationText}
                   </div>
                   ${timeHtml}
@@ -1409,7 +1413,7 @@
         return `<article class="featured-card">
           <button type="button" class="featured-open" data-date="${dateCode}" aria-label="Visualizza ${escapeHtml(eventTitleIt(event))} il ${escapeHtml(dateText)}">
             <span class="featured-image"><img src="${escapeHtml(eventImageSource(event.img))}" alt="" loading="lazy" decoding="async" ${imageCredentialAttribute(event.img)} onerror="this.onerror=null;this.src='${fallbackImage}'"><span class="featured-date">${escapeHtml(dayText)}<strong>${escapeHtml(dateText)}</strong></span></span>
-            <span class="featured-info"><strong>${escapeHtml(eventTitleIt(event) || 'Evento in Riviera')}</strong><span>📍 ${escapeHtml(event.city || 'Riviera')} ${event.time ? ' · '+escapeHtml(event.time) : ''}</span></span>
+            <span class="featured-info"><strong>${escapeHtml(eventTitleIt(event) || 'Evento in Riviera')}</strong><span>📍 ${escapeHtml(eventCityIt(event) || 'Riviera')} ${event.time ? ' · '+escapeHtml(event.time) : ''}</span></span>
           </button>
         </article>`;
       }).join("");
@@ -1469,7 +1473,7 @@
         const {event,date}=heroCarouselItems[index];
         return `<div class="hero-event-wrap"><button type="button" class="hero-now-item" data-index="${index}" aria-label="Scopri ${escapeHtml(eventTitleIt(event))} il ${escapeHtml(date.toLocaleDateString('it-IT'))}">
           <span class="hero-event-photo"><img src="${escapeHtml(eventImageSource(event.img))}" alt="" loading="lazy" decoding="async" ${imageCredentialAttribute(event.img)} onerror="this.onerror=null;this.src='${fallbackImage}'"><span class="hero-event-date">${escapeHtml(date.toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span></span>
-          <span class="hero-event-info"><strong>${escapeHtml(eventTitleIt(event)||'Evento in Riviera')}</strong><small>📍 ${escapeHtml(event.city||'Riviera')} · ${escapeHtml(categoryLabelIt(event.categories[0]||'Evento'))}</small></span>
+          <span class="hero-event-info"><strong>${escapeHtml(eventTitleIt(event)||'Evento in Riviera')}</strong><small>📍 ${escapeHtml(eventCityIt(event)||'Riviera')} · ${escapeHtml(categoryLabelIt(event.categories[0]||'Evento'))}</small></span>
         </button>${saveHeartHtml(event)}</div>`;
       }).join('');
       el.querySelectorAll('.hero-now-item').forEach(button=>button.addEventListener('click',()=>openHeroEvent(Number(button.dataset.index))));
