@@ -143,13 +143,13 @@
     });
   }
   async function loadForecast(){
-    updatedEl.textContent="Updating forecast…";
+    updatedEl.textContent="Aggiornamento delle previsioni…";
     const url=API+"?latitude="+LAT+"&longitude="+LON+"&hourly=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period&daily=wave_height_max,swell_wave_height_max,wave_period_max&timezone=Europe%2FRome&forecast_days=4";
     try{
       const response=await fetch(url,{cache:"no-store"});
-      if(!response.ok) throw new Error("Forecast service returned "+response.status);
+      if(!response.ok) throw new Error("Il servizio di previsioni ha restituito "+response.status);
       const data=await response.json();
-      if(data.error||!data.hourly||!data.daily) throw new Error(data.reason||"Forecast data is incomplete");
+      if(data.error||!data.hourly||!data.daily) throw new Error(data.reason||"I dati delle previsioni sono incompleti");
       const today=data.daily;
       const maxWave=Number(today.wave_height_max?.[0]);
       const maxSwell=Number(today.swell_wave_height_max?.[0]);
