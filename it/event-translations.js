@@ -143,6 +143,9 @@
 ["Casse-Noisette – ballet","Nice","Balletto per famiglie tratto dal racconto natalizio di E.T.A. Hoffmann, sulle musiche di Pëtr Il'ič Čajkovskij. La storia segue l'avventura magica di Marie e del suo schiaccianoci. Biglietti da 35 a 65 €.","Lo schiaccianoci – balletto"],
 ["La Belle au bois dormant – ballet by Nice Opera Ballet","Nice","Balletto per famiglie sulle musiche di Čajkovskij, con coreografia di Pontus Lidberg e il Nice Opera Ballet accompagnato dall'Orchestra Filarmonica di Nizza. La fiaba diventa un viaggio attraverso le stagioni e il passaggio dall'infanzia all'età adulta. Biglietti da 11 a 47 €.","La bella addormentata – balletto del Nice Opera Ballet"],
 ["Prom’Classic 10K Nice 2027","Nice","27ª edizione della corsa su strada di 10 km Prom’Classic, aperta dai 16 anni. Percorso pianeggiante andata e ritorno sulla Promenade des Anglais. Partenze handisport alle 08:58, élite e atleti più veloci alle 09:00, gruppi intermedi alle 10:00 e successivi alle 11:00. L'organizzatore segnala attualmente il tutto esaurito."]
+    ["Antiquities Market ","Menton","Mercato di antiquariato e seconda mano con libri, cartoline e oggetti da collezione.","Mercato dell'antiquariato"],
+    [" Monte-Carlo Market ","Monaco","Mercato con negozi e bancarelle, produttori agricoli, coltivatori e fioristi.","Mercato di Monte Carlo"],
+    ["Monet, quando la luce diventa arte.","Bordighera","Spettacolo teatrale di Teatro X Monet / Il Teatro delle Dieci, con regia e interpretazione di Fulvia Roggero e Silvia Villa, insieme a Erika Rotondaro, Gilles Breton e Patrizio Damiano. Alle 18:30 presso l'Ex Chiesa Anglicana; ingresso libero fino a esaurimento posti."]
   ];
   const map = Object.create(null);
   for (const [title, city, description, translatedTitle] of entries) {
