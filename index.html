@@ -113,10 +113,10 @@
       <div class="eyebrow" id="season-kicker">YOUR GUIDE TO WHAT'S HAPPENING</div>
       <h1 id="season-headline">Your Riviera, <span>what's on.</span></h1>
       <p id="season-description">Discover concerts, markets, festivals and local experiences from Sanremo and Bordighera to Menton and Monte Carlo.</p>
-      <div class="hero-actions"><a class="hero-cta" href="/christmas-2026-riviera.html">Read our Christmas guide <span aria-hidden="true">↗</span></a><a class="hero-calendar-link" href="#calendar">Browse the calendar →</a></div>
+      <div class="hero-actions"><a class="hero-cta" href="/swimming-pools-cold-days-french-italian-riviera.html">Explore winter on the Riviera <span aria-hidden="true">↗</span></a><a class="hero-calendar-link" href="#calendar">Browse the calendar →</a></div>
       <div class="hero-now" id="upcoming" aria-label="Featured upcoming events"><div class="hero-now-top"><div class="hero-now-label"><span class="now-pulse"></span> WHAT'S COMING UP <span id="hero-now-month"></span></div><div class="hero-carousel-controls"><button type="button" id="hero-carousel-prev" aria-label="Previous events" onclick="moveHeroCarousel(-1)">‹</button><span id="hero-carousel-status" aria-live="polite"></span><button type="button" id="hero-carousel-next" aria-label="Next events" onclick="moveHeroCarousel(1)">›</button></div></div><div class="hero-now-events" id="hero-now-events"><span class="hero-now-loading">Checking this month's highlights…</span></div></div>
     </div>
-    <a class="hero-photo-credit" href="https://commons.wikimedia.org/wiki/File:Sapin_Monaco_2020.jpg" target="_blank" rel="noopener">Photo: Pierrette13 / Wikimedia Commons · CC BY-SA 4.0</a>
+    
   </header>
 
   <main class="main-content">
@@ -188,15 +188,15 @@
     </section>
 
 
-    <!-- Editorial Halloween guide: separate indexable page -->
-    <section class="christmas-feature" aria-labelledby="christmas-guide-title">
+    <!-- Seasonal editorial feature -->
+    <section class="winter-feature" aria-labelledby="winter-guide-title">
       <div>
-        <span class="christmas-kicker">🎄 The Riviera Edit · Christmas 2026</span>
-        <h2 id="christmas-guide-title">Christmas on the Riviera: Trees, Lights &amp; Festive Events</h2>
-        <p>Follow our festive route from Sanremo to Monte-Carlo, with the best Christmas trees, sparkling streets, markets and seasonal events across the Italian and French Riviera.</p>
-        <a href="/christmas-2026-riviera.html">Explore the Christmas guide →</a>
+        <span class="winter-kicker">THE WINTER EDIT · JANUARY 2027</span>
+        <h2 id="winter-guide-title">Winter on the Riviera: Sea Air, Markets &amp; Cosy Days</h2>
+        <p>Discover the quieter side of the coast: bright winter walks, local markets, warming Provençal food, culture and welcoming places to explore from Sanremo to Menton.</p>
+        <a href="/swimming-pools-cold-days-french-italian-riviera.html">Explore winter things to do →</a>
       </div>
-      <div class="christmas-art" role="img" aria-label="Festive Christmas trees and lights">🎄 ✨ 🎄</div>
+      <div class="winter-art" role="img" aria-label="Winter light over the Mediterranean coast"></div>
     </section>
 <!-- EVENTS -->
     <section id="event-listings" class="listing-section" aria-labelledby="listings-title">
@@ -1415,9 +1415,9 @@
         spring: {headline:'The Riviera <span>in bloom.</span>', kicker:'FRESH PLACES · EVENTS · EXPERIENCES', description:'Fresh discoveries, local markets and memorable days across the French and Italian Riviera.'},
         summer: {headline:'Your Riviera <span>summer starts here.</span>', kicker:'SUMMER DAYS · LONG NIGHTS · LOCAL EVENTS', description:'From seaside evenings to festivals and open-air events, discover what’s happening across the Riviera.'},
         autumn: {headline:'Autumn on <span>the Riviera.</span>', kicker:'NEW SEASON · NEW EXPERIENCES', description:'Markets, culture, live music and local discoveries across the French and Italian Riviera.'},
-        winter: {headline:'Christmas in <span>Riviera</span>', kicker:'CHRISTMAS MARKETS · LIGHTS · FESTIVE EVENTS', description:'Discover Christmas markets, illuminated towns and festive events from Sanremo to Monte Carlo.'}
+        winter: {headline:'Winter on the <span>Riviera.</span>', kicker:'COASTAL WALKS · LOCAL MARKETS · WINTER DISCOVERIES', description:'Enjoy clear coastal light, local markets, seasonal food and welcoming places to explore through the winter months.'}
       };
-      const copy = {headline:'Christmas in <span>Riviera</span>', kicker:'CHRISTMAS MARKETS · LIGHTS · FESTIVE EVENTS', description:'Discover Christmas markets, illuminated towns and festive events from Sanremo to Monte Carlo.'};
+      const copy = seasonCopy[season];
       document.querySelector('.hero').dataset.season = season;
       document.getElementById('season-edition').textContent = 'THE ' + now.toLocaleDateString('en-GB',{month:'long'}).toUpperCase() + ' EDIT';
       document.getElementById('edition-date').textContent = now.getFullYear();
