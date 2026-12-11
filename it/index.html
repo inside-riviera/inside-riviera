@@ -400,7 +400,13 @@
       if (!url) return fallbackImage;
       try {
         const parsed = new URL(url, document.baseURI);
-        if (parsed.hostname.toLowerCase() === "unsplash.com") return fallbackImage;
+        const host = parsed.hostname.toLowerCase();
+        // Google search thumbnails are temporary hotlinks and frequently fail
+        // when embedded on another site. Prefer the branded fallback instead.
+        if (host === "encrypted-tbn0.gstatic.com" || host.endsWith(".googleusercontent.com")) return fallbackImage;
+        // Unsplash download links are direct image responses; Unsplash photo
+        // landing pages are HTML and cannot be used as <img> sources.
+        if (host === "unsplash.com" && !/\\/photos\\/[^/]+\\/download/.test(parsed.pathname)) return fallbackImage;
         return url;
       } catch (_) {
         return fallbackImage;
